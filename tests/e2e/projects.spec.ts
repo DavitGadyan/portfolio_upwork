@@ -6,8 +6,8 @@ test.describe('project showcase', () => {
     const titles = page.getByTestId('project-card').locator('h2');
     const order = [/Virgil\.ai/, /Audit Pro/, /ImprovTalk/, /YOLO26\/27/, /LexDistill/, /AI Code Factory/];
     for (const [i, re] of order.entries()) await expect(titles.nth(i)).toHaveText(re);
-    // next rows: Jev, Azure, HubAIOps; Salesforce, Receptra, Snowflake; ...
-    const next = [/Jev AlphaTrading/, /Azure AI Automation/, /HubAIOps/, /Salesforce/, /Receptra/, /Snowflake/, /Real Estate/, /AI Trading Assistant/, /Lakehouse AI Studio/, /SmartSearch/, /AI Jobs MCP/, /Private AI Gateway/, /CareLens/, /AI Marketing/];
+    // next rows: Mini Omniverse (under YOLO26), Jev, Azure, HubAIOps; Salesforce, Receptra, Snowflake; ...
+    const next = [/Mini Omniverse/, /Jev AlphaTrading/, /Azure AI Automation/, /HubAIOps/, /Salesforce/, /Receptra/, /Snowflake/, /Real Estate/, /AI Trading Assistant/, /Lakehouse AI Studio/, /SmartSearch/, /AI Jobs MCP/, /Private AI Gateway/, /CareLens/, /AI Marketing/];
     for (const [i, re] of next.entries()) await expect(titles.nth(6 + i)).toHaveText(re);
   });
 

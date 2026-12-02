@@ -40,7 +40,7 @@ test.describe('language switcher and navigation', () => {
     await page.goto('/portfolio/');
     const cards = page.getByTestId('project-card');
     const all = await cards.count();
-    expect(all).toBe(55);
+    expect(all).toBe(56);
     await page.locator('label[for="f-security-compliance"]').click();
     await expect(cards.filter({ visible: true })).toHaveCount(10); // Security & Compliance: Virgil, legal review, AI Code Factory, SF Ops Copilot, NexusCall, Mosaic BI, AI Jobs MCP, Private AI Gateway, CareLens, Project Shield
     await expect(page.locator('.pnote')).toBeVisible();
