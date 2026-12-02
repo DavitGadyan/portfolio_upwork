@@ -10,6 +10,7 @@ export type EventParams = {
   outbound_click: { link_url: string; link_domain: string; link_text: string };
   language_switch: { from: string; to: string };
   consent_update: { analytics: 'granted' | 'denied' };
+  search: { search_term: string };
 };
 export type EventName = keyof EventParams;
 
