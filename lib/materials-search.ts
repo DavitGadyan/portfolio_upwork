@@ -4,8 +4,9 @@ import { materials } from '@/data/materials';
 import { tracks, trackPath } from '@/data/quizzes';
 import { videos } from '@/data/videos';
 import { mindmaps, mapPath } from '@/data/mindmaps';
+import { models, modelPath } from '@/data/models';
 
-export type SearchKind = 'map' | 'quiz' | 'video' | 'mindmap';
+export type SearchKind = 'map' | 'quiz' | 'video' | 'mindmap' | 'model';
 /** One searchable topic under /materials/; `href` ends in `#c-<id>`, which opens the card on its page and anchors it in the no-JS list. */
 export interface SearchEntry { id: string; kind: SearchKind; source: string; title: string; short: string; text: string; href: string }
 
@@ -18,5 +19,6 @@ export function buildSearchIndex(locale: Locale): SearchEntry[] {
   for (const t of tracks) for (const n of t.nodes) out.push({ id: `${t.id}:${n.id}`, kind: 'quiz', source: t.name, title: n.title[locale], short: n.short[locale], text: clip(`${n.what[locale]} ${n.syntax}`), href: `${pagePath(locale, trackPath(t.id))}#c-${n.id}` });
   for (const v of videos) out.push({ id: `video:${v.slug}`, kind: 'video', source: '', title: v.title[locale], short: '', text: clip(v.intro[locale]), href: pagePath(locale, `/materials/videos/${v.slug}/`) }); // this copy keys videos by slug (data/videos.json)
   for (const x of mindmaps) for (const n of x.nodes) out.push({ id: `${x.id}:${n.id}`, kind: 'mindmap', source: x.name, title: n.title[locale], short: n.short[locale], text: clip(`${n.what[locale]} ${n.useCase?.[locale] ?? ''} ${n.ai?.[locale] ?? ''} ${(n.commands ?? []).join(' ')}`), href: `${pagePath(locale, mapPath(x.id))}#c-${n.id}` });
+  for (const x of models) out.push({ id: `model:${x.id}`, kind: 'model', source: '', title: x.title[locale], short: x.facts[locale], text: clip(x.description[locale]), href: pagePath(locale, modelPath(x.id)) });
   return out;
 }
