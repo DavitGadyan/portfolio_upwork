@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('home-page motion', () => {
-  test('hero shows only the name, the typewriter title and the three trust chips (no buttons, no off-platform contact routes)', async ({ page }) => {
+  test('hero shows only the name, the typewriter title and the four trust chips (no buttons, no off-platform contact routes)', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#home h1')).toHaveText('David Gadyan');
     await expect(page.locator('#home .tw')).toBeVisible();
-    await expect(page.locator('#home .hero-dot')).toHaveCount(3);
+    await expect(page.locator('#home .hero-dot')).toHaveCount(4);
     await expect(page.locator('#home .btn, #home a[href="#book"], #home a[href="#contact"]')).toHaveCount(0);
   });
 
