@@ -2,101 +2,110 @@
 title: "Azure AI Automation: Document Intelligence, RAG & Governed Agents"
 date: 2026-11-04
 lastmod: 2026-11-04
-cover: /images/portfolio/azure-ai-cover.jpg
-coverAlt: "Azure AI Automation cover: a laptop showing the dashboard with an invoice, a citation popup, an approval card and a trace timeline around it"
-summary: "An end-to-end Azure and LLM platform for construction and manufacturing back offices. It turns messy PDFs into validated data with the source quoted for every field, answers staff questions only from company documents with citations, and runs an AI agent whose every write action waits for human approval. Every call is traced and costed, and prompt versions are measured on golden sets. English and German."
-description: "Azure AI platform: document intelligence with field-level provenance, cited RAG that abstains, approval-gated agents, OpenTelemetry tracing and LLM evals. Python, React, Bicep."
+cover: /images/portfolio/azure-ai-automation-cover.jpg
+coverVideo: /videos/covers/azure-ai-automation.mp4
+coverAlt: "Azure AI Automation cover: \"From messy PDFs to governed AI operations\" next to the dashboard, an approval waiting for a human and a German invoice with its extracted fields"
+summary: "An Azure and LLM platform for construction and manufacturing back offices, which turns invoices, inspection reports, certificates and drawings in English and German into validated records with a source quote for every field. Staff get cited answers from company documents only, every write action of the agent waits for human approval, and every call is traced with its cost."
+description: "Azure + LLM platform: PDFs to validated records with provenance, cited RAG answers that abstain, approval-gated agents, and traces, cost and evals. Python, React, pgvector, Bicep."
 categories:
   - ai-agents
   - cloud-devops-llmops
-  - databases-data-eng
+  - security-compliance
 stack:
   frontend:
-    - React 19, Vite and TypeScript
-    - Tailwind CSS and shadcn/ui
-    - motion
+    - React 19 (Vite)
+    - TypeScript
+    - Tailwind CSS, shadcn/ui, motion
   backend:
-    - Python 3.12 and FastAPI
-    - SQLAlchemy and Pydantic
-    - Queue worker for async steps and approvals
+    - Python 3.12, FastAPI
+    - SQLAlchemy, Pydantic
+    - Queue worker (Azure Queue, Azurite locally)
   ai:
-    - Claude via Anthropic SDK, Ollama fallback
-    - Structured outputs with source quotes
-    - Hybrid retrieval with RRF and reranking
-    - Tool-calling agent, also exposed over MCP
-    - Golden-set evals with LLM judges
-  data:
-    - PostgreSQL 16 with pgvector
+    - Claude via the Anthropic SDK
+    - Ollama as the local alternative
     - Azure Document Intelligence, vision OCR
-    - Azure Blob and Queue storage
+    - MCP server over the same tool registry
+  data:
+    - PostgreSQL 16 + pgvector
+    - Full-text + RRF fusion, LLM reranking
+    - Azure Blob Storage
   infra:
-    - Azure Container Apps with managed identity
-    - Bicep, Key Vault, Log Analytics
+    - Azure Container Apps, Bicep
+    - Key Vault, user-assigned managed identity
     - OpenTelemetry, Application Insights
-    - Docker Compose and GitHub Actions
+    - Docker Compose, GitHub Actions
   security:
-    - Role-based tool permissions and a kill switch
-    - Every agent write action approved by a person
-    - Complete audit log
-    - Prompt-injection hygiene, token budgets
+    - Role-based tool permissions
+    - Human approval for every write
+    - PII redaction before external LLM calls
+    - Audit log, right to erasure, EU region
 links:
   github: https://github.com/DavitGadyan/Azure
 outcomes:
-  - "Prompt and embedding changes are decided on golden-set numbers: switching to the multilingual bge-m3 model took QA correctness and abstention accuracy from 0.875 to 1.00."
-  - "Retrieval recall@5 of 1.00 and MRR 1.00 on the bilingual site-handbook golden set, with an explicit abstention when the documents do not cover the question."
-  - "Extraction field accuracy of 0.97 across six English and German PDFs; all 30 provenance quotes of a certificate located on the page, and an invoice whose line items do not sum to the net amount is flagged instead of booked."
-  - "Every write action of the agent waits for a human approver, also when called through MCP, and tool errors go back to the model instead of crashing the loop."
-  - "Every run is an OpenTelemetry trace with token counts and cost per model call."
-metrics:
-  - label: "QA correctness and abstention"
-    before: "0.875"
-    value: "1.00"
-  - label: "Retrieval recall@5, bilingual set"
-    value: "1.00"
-  - label: "Extraction field accuracy"
-    value: "0.97"
-  - label: "Agent writes needing human approval"
-    value: "all"
+  - "QA correctness and abstention accuracy: 0.875 → 1.00 after switching to the multilingual bge-m3 model."
+  - "Retrieval recall@5 of 1.00 and MRR 1.00 on the bilingual site-handbook golden set."
+  - "Extraction field accuracy of 0.97 across six English and German PDFs."
+  - "All 30 provenance quotes of a certificate were located on the page."
+  - "Every agent write action waits for a human approver, also through MCP. Each model call is traced with its cost."
 featured: true
 order: 10
 ---
 
 ## The problem
 
-Teams that try to connect Azure AI services to real operations hit the same walls: many services to orchestrate (Document Intelligence, Blob storage, queues, search and the model), state that has to survive async steps and human approvals, tool calls that crash the agent loop, compliance requirements around GDPR, audit and identity, and no way to tell whether a prompt change made answers better or worse.
-
-This platform is built for construction and manufacturing back offices, where the paperwork is supplier invoices, inspection reports, material certificates and drawing sheets, in English and German.
+Teams that connect Azure AI services to real operations hit the same walls. Many services must be orchestrated, state must survive async steps and human approvals, and tool calls crash the agent loop. Compliance asks for GDPR, audit and identity, and nobody can tell whether a prompt change made answers better or worse. This build answers each of those in one deployable application, shown on the daily documents of a construction or manufacturing back office in English and German.
 
 ## The product in use
 
-<Video src="/videos/azure-ai-automation.mp4" poster="/videos/azure-ai-automation.webp" ratio="16 / 10" title="Azure AI Automation walkthrough" caption="Walkthrough: a flagged German invoice with field-level provenance, a cited answer, an agent request that waits for approval and resumes, the trace that ties it together, and an eval comparison between two configurations." />
+<Video src="/videos/azure-ai-automation-demo.mp4" poster="/videos/azure-ai-automation-demo.webp" ratio="16 / 10" title="Azure AI Automation walkthrough" caption="A flagged German invoice with field-level provenance, a bilingual cited answer, an agent request that waits for approval and resumes, the trace that ties it together, and an eval comparison between two prompt and embedding configurations." />
 
 ## What I built
 
-![Dashboard: documents processed, agent runs, pending approvals and LLM cost, with cost per day by module and spend per model](/images/portfolio/azure-ai-dashboard.jpg)
+![Dashboard: documents processed, agent runs, pending approvals and the LLM cost of the last 14 days, with cost per day by module and spend per model](/images/portfolio/azure-dashboard.jpg)
 
-**One view of cost and quality.** Documents processed, agent runs, pending approvals and model spend for the last 14 days, broken down by module and by model.
+**Document intelligence.** When a PDF is uploaded, the pipeline extracts the words with their coordinates, using PyMuPDF, Azure AI Document Intelligence, or Claude vision for scans. It then classifies the document and extracts a typed record with structured outputs, in which every field quotes its exact source text, mapped back to page coordinates. Deterministic rules validate totals, dates and cross-field logic, so a German invoice whose line items do not sum to the printed net amount is flagged for review and not booked. Prompt versions can be re-run on the same document and compared.
 
-![A German concrete invoice next to its extracted fields, each field linked to the exact place on the page it came from](/images/portfolio/azure-ai-provenance.jpg)
+![A German supplier invoice next to its extracted fields; every value carries the page it was found on and the subtotal is marked for review](/images/portfolio/azure-document-provenance.jpg)
 
-**Document intelligence with provenance.** The pipeline extracts words with coordinates (PyMuPDF, Azure AI Document Intelligence, or vision OCR for scans), classifies the document and extracts a typed record with structured outputs. Every field quotes its source text, so a reviewer can click a value and see where on the page it came from.
+![Validation tab: the deterministic rules flag that the line items do not add up to the printed net amount](/images/portfolio/azure-validation.jpg)
 
-![Validation tab: the line items sum to 9,630.00 but the subtotal says 9,530, so the invoice is flagged for review](/images/portfolio/azure-ai-validation.jpg)
+**Grounded knowledge base.** Handbooks and processed documents are indexed in PostgreSQL + pgvector, and retrieval is hybrid, with vector and keyword search fused with RRF, metadata filters and LLM reranking. Answers carry numbered citations that open the source passage, and when the documents do not cover the question the answer is an explicit "insufficient context". A "Retrieval explained" panel shows the vector rank, keyword rank, fused score and reranker score of every candidate passage. Reports combine approved fixed wording with AI-drafted, cited sections, and they need approval before the Word export is produced.
 
-**Rules before booking.** Deterministic checks validate totals, dates and cross-field logic. Here the line items do not add up to the subtotal, so the invoice goes to review instead of into the books.
+![Knowledge: a question about scaffold tie spacing being answered from the site handbook, with the retrieval-explained panel beside it](/images/portfolio/azure-grounded-answer.jpg)
 
-![Operations agent opening a high-priority ticket for a failed concrete cube test, with each tool call shown](/images/portfolio/azure-ai-agent.jpg)
+**Governed agent.** A tool-calling agent looks up projects, suppliers, purchase orders and tickets and searches the knowledge base. Read tools run immediately, while creating a ticket, changing a purchase order or e-mailing a supplier waits for a human approver. The worker then executes the approved action and resumes the run inside the same trace, even hours or restarts later. Guardrails include role-based tool permissions, loop detection, token budgets, tool timeouts, prompt-injection hygiene, a kill switch and a complete audit log. The same tools are exposed over MCP, so Claude Desktop or Claude Code can use them with the same approvals.
 
-![Approvals: a send-email action requested by the agent waits for a person to approve or reject it](/images/portfolio/azure-ai-approval.jpg)
+![Operations agent: asked to open a high-priority ticket for a failed concrete cube test, it lists the open tickets first and then calls create_ticket, which waits for approval](/images/portfolio/azure-agent-run.jpg)
 
-**A governed agent.** A tool-calling agent looks up projects, suppliers, purchase orders and tickets and searches the knowledge base. Anything that writes (a ticket, an order status, an e-mail to a supplier) is parked for an approver; the worker executes it after approval and the run resumes. Role-based tool permissions, loop detection, token budgets, tool timeouts, a kill switch and a complete audit log sit around it.
+![Approvals queue: the pending write action with its arguments, ready to approve or reject with a reason that goes back to the agent](/images/portfolio/azure-approval-queue.jpg)
 
-![Trace waterfall of one agent run: model calls, tool calls and the approved action, with time and cost per span](/images/portfolio/azure-ai-trace.jpg)
+**Observability and evaluation.** Every document run, answer and agent run is an OpenTelemetry trace with token counts and cost per model call, viewable in the app or in Application Insights, and prompts are versioned and switchable at runtime. Golden sets measure retrieval recall and MRR, answer correctness and faithfulness (LLM judges), abstention and extraction field accuracy. Two runs can be compared side by side, so changes are decided on numbers.
 
-![Evals: golden-set runs for retrieval, QA and extraction, and a comparison between two prompt and embedding configurations](/images/portfolio/azure-ai-evals.jpg)
+![Trace waterfall of an agent run: SDK model spans with tokens and cost, tool spans and the approval execution continuing the same trace](/images/portfolio/azure-trace-waterfall.jpg)
 
-**Traced and measured.** Every run is an OpenTelemetry trace with token counts and cost per model call, viewable in the app or in Application Insights. Prompts are versioned and golden sets measure retrieval recall, answer correctness and faithfulness, abstention and extraction accuracy. On the demo data, switching to a multilingual embedding model took QA correctness and abstention accuracy from 0.875 to 1.00; the eval view is what showed the gap.
+![Evals: golden-set runs for retrieval, QA and extraction with their metrics, and a compare-two-runs panel](/images/portfolio/azure-evals-compare.jpg)
 
-## How it runs
+![Audit log of agent actions, approval decisions and executions](/images/portfolio/azure-audit-log.jpg)
 
-Local-first: one `docker compose up` runs the API, worker, UI, PostgreSQL with pgvector and Azurite, with no Azure resources needed. The same code deploys to Azure Container Apps with managed identity, Key Vault, Blob and Queue storage, PostgreSQL Flexible Server, Document Intelligence and Log Analytics, all defined in Bicep.
+## What the evals found
+
+The English question "What rating triggers an improvement plan for a supplier?" is only answered by the German supplier-evaluation page. With an English-centric embedding model, the vector search never surfaced it and the system correctly abstained, while switching to the multilingual bge-m3 model took QA correctness and abstention accuracy from 0.875 to 1.00. The eval view exists to make decisions like this one visible, whether the choice is the embedding model, the chunking or the rerank threshold.
+
+## Architecture
+
+- FastAPI API and queue worker, with a React UI.
+- PostgreSQL + pgvector, and Azure Blob and Queue storage (Azurite locally).
+- Claude via the Anthropic SDK, with a self-hosted Ollama alternative and Azure AI Document Intelligence as an option.
+- OpenTelemetry to Postgres and Application Insights.
+- Bicep for Container Apps, Key Vault, Storage, PostgreSQL Flexible Server, Document Intelligence and Log Analytics.
+
+Everything Azure-specific sits behind a provider with a local default, so the whole stack runs on a laptop with one `docker compose up` and the same code deploys to Azure Container Apps with a user-assigned managed identity.
+
+## How it answers the usual pain points
+
+1. **Many Azure services to stitch together.** There is one provider interface each for LLM, embeddings, Blob, Queue and Document Intelligence, and the pipeline adds retries, sha256 idempotency and a poison queue.
+2. **State across a distributed workflow.** Agent transcripts are persisted in the Anthropic content-block shape, so a paused run resumes with staged tool results in the same trace.
+3. **Tool-calling reliability.** Tools have strict JSON schemas from Pydantic, server-side permission checks, timeouts, a loop detector and a token budget, and tool errors go back to the model and do not crash the loop.
+4. **Auth and compliance.** Roles and JWT are used locally, with managed identity, Key Vault and RBAC in Bicep. PII is redacted before external LLM calls, and there is a right-to-erasure delete path, an EU region by default and an audit log of every action.
+5. **Hallucination control.** Answers come only from numbered passages, with a citation validity check and an abstention marker. The evals add LLM-judged faithfulness, and every extracted field has a provenance quote.
+6. **Observability and prompt quality.** Span exporters send to Postgres and Application Insights, cost comes from the gen_ai usage attributes, and versioned prompts and golden sets are compared run against run.

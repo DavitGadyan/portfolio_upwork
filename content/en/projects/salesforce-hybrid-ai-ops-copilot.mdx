@@ -2,90 +2,105 @@
 title: "Hybrid AI for Salesforce: Claude, ChatGPT & Private LLMs, One Router"
 date: 2026-11-03
 lastmod: 2026-11-04
-cover: /images/portfolio/sf-ops-cover.jpg
-coverAlt: "AI on your Salesforce data, safely: Salesforce records flow through a policy router to Claude or ChatGPT with PII masked, to a private LLM that stays in the network, or back to Salesforce at no model cost"
-summary: "Use AI on Salesforce data without moving off Salesforce, overpaying for one model or leaking customer data. A router sends each request to Salesforce itself, Claude, ChatGPT or a private LLM inside the client's network, chosen by sensitivity, stakes and cost, and masks personal data before anything leaves. On top: an Apex and Flow review that returns fixed code and tests, a revenue agent that works dormant leads with fact-checked drafts, and a sandbox refresh and migration planner. Nothing is written to Salesforce until a person approves it."
-description: "Salesforce AI router: requests go to Salesforce, Claude, ChatGPT or a private LLM by sensitivity and cost, with PII masking, Apex review, a revenue agent and approvals."
+cover: /images/portfolio/sf-ops-copilot-cover.jpg
+coverVideo: /videos/covers/sf-ops-copilot.mp4
+coverAlt: "SF Ops Copilot cover: \"AI on your Salesforce data, safely\", a policy router sending Salesforce data to Claude or GPT with PII masked, to a private LLM in the network, or back to Salesforce at no cost, above a decision trace with three masked values"
+summary: "SF Ops Copilot lets a team use AI on Salesforce data without leaking customer data or overpaying for one model. A policy router sends each request to Salesforce, Claude, ChatGPT or a private LLM and masks PII first, while other modules review Apex and Flows, work dormant leads and plan sandbox refreshes. Nothing is written until a person approves it."
+description: "SF Ops Copilot routes each Salesforce request to Salesforce, Claude, ChatGPT or a private LLM with PII masked, adds Apex review, a revenue agent and refresh plans, all approval-gated."
 categories:
   - ai-agents
   - ai-erp-saas
   - security-compliance
 stack:
   frontend:
-    - Next.js
-    - Tailwind CSS
+    - Next.js 15
+    - Tailwind CSS 4
     - TypeScript
   backend:
-    - Python and FastAPI
-    - Salesforce REST and Tooling APIs
-    - Deterministic rules engine under the AI
+    - Python 3.12, FastAPI
+    - Salesforce REST and Tooling APIs (httpx)
+    - Background runs polled by the UI
   ai:
     - Claude Opus 5.5 and Haiku 5.5
-    - OpenAI SDK for ChatGPT
-    - Private models (Ollama, vLLM)
-    - Policy router by sensitivity, stakes and cost
+    - OpenAI SDK, private models (Ollama, vLLM)
+    - Deterministic rules engine under every agent
   data:
-    - Salesforce leads, cases and opportunities
     - SQLite audit log
+    - Seeded demo org or a live Salesforce org
   infra:
-    - Private LLM inside the client network
+    - Make-based local setup
+    - Runs with no API keys on the demo org
   security:
-    - PII tokenised before outside models
-    - Medical and card data on the private model
-    - Every Salesforce write approved by a person
-    - Every AI decision logged
+    - PII, PHI and PCI masking
+    - Private-LLM route for medical and card data
+    - Human approval for every write
+    - Audit log with tokens and cost per call
 links:
   github: https://github.com/DavitGadyan/Salesforce
 outcomes:
-  - "To cut model spend, each request is routed by sensitivity, stakes and cost: a pipeline question is answered by Salesforce itself for $0, and the same deal-risk assessment cost $0.007 on Claude Opus against $0.0001 on Claude Haiku and nothing per call on the private model."
-  - "So CRM data cannot leak, medical and card data goes only to a model inside the network, and names, e-mails and phones are tokenised before any outside model sees them and restored in the answer."
-  - "To stop AI-written Apex breaking in production, the rules found 8 issues on a sample payment class and Claude found 4 more, including a callout-after-DML error that stops the job after the first record, then returned corrected code and a bulk test class."
-  - "Dormant leads get a score, a next best action and a draft e-mail whose every fact is checked against the record, and a sandbox refresh gets a checklist built from the org's own metadata instead of from memory."
-  - "Agents only propose, so 0 writes reach Salesforce without a person's approval, and every model call and decision is logged with tokens and cost."
-metrics:
-  - label: "Deal-risk assessment, Opus vs Haiku"
-    before: "$0.007"
-    value: "$0.0001"
-  - label: "Medical/card data leaving the network"
-    value: "None"
-  - label: "Apex issues on one class, rules + Claude"
-    value: "8 + 4"
-  - label: "Writes without human approval"
-    value: "0"
+  - "Deal-risk assessment: $0.007 on Claude Opus → $0.0001 on Claude Haiku. A pipeline question costs $0, answered by Salesforce itself."
+  - "Medical and card data goes only to a model inside the network. Names, e-mails and phones are tokenised before any outside model sees them."
+  - "Apex review of one sample payment class: rules found 8 issues, Claude found 4 more, then returned fixed code and a bulk test class."
+  - "0 writes reach Salesforce without a person's approval. Every model call and decision is logged with tokens and cost."
+  - "Dormant leads get a score, a next best action and a draft e-mail with every fact checked against the record."
 featured: true
 order: 12
 ---
 
 ## The problem
 
-Teams hiring for Salesforce and AI work keep describing the same problems. Legal worries that customer data will leak to an outside model. Finance worries about model bills and being locked into one vendor. Admins worry that AI-written Apex and Flows look fine and then break in production. Sales has thousands of old leads nobody works, and every sandbox refresh or org migration eats days of admin time.
-
-This project answers each of those with something working, not slides.
+Teams hiring for Salesforce and AI work describe the same five problems. They want AI on their CRM data but cannot let that data leak, and AI is getting expensive while they are locked into one vendor. Apex and Flows written with AI break in production, thousands of old leads sit unworked, and sandbox refreshes and org migrations eat days of admin time. SF Ops Copilot answers each one in one app, with Salesforce kept as the system of record.
 
 ## The product in use
 
-<Video src="/videos/sf-ops-copilot.mp4" poster="/videos/sf-ops-copilot.webp" ratio="4 / 3" title="Hybrid AI for Salesforce walkthrough" caption="Walkthrough of the router, the Apex review, the revenue agent and the refresh planner, recorded in real time with the model waits shown at 8× speed." />
+<Video src="/videos/sf-ops-copilot-walkthrough.mp4" poster="/videos/sf-ops-copilot-walkthrough.webp" ratio="4 / 3" title="SF Ops Copilot walkthrough" caption="The five modules on the seeded demo org; the model waits are shown at 8× speed." />
 
 ## What I built
 
-![AI router: a patient-intake record is routed to the private LLM because it contains medical data, and the decision trace shows it stayed inside the network](/images/portfolio/sf-ops-private-llm.jpg)
+![Overview: the connected Acme Corp demo org, the Claude agents, 35 actions waiting for approval, the four automations and the recent activity of the AI router](/images/portfolio/sf-ops-overview.jpg)
 
-**A router that decides where data may go.** Every request is checked for sensitive fields. Medical and card data goes only to a model inside the client's network. The decision trace shows which policy matched and why.
+**AI router.** A policy routes each request by sensitivity, stakes and cost. The request can be answered by Salesforce itself as a SOQL query, with no model and at $0, or it can go to Claude Opus, Claude Haiku, ChatGPT or a private LLM that runs in the company's network on Ollama or vLLM.
 
-![Masked prompt: names, e-mails and phones replaced with tokens before Claude sees the record, then restored in the answer](/images/portfolio/sf-ops-masked-prompt.jpg)
+The trust layer finds PII, PHI and PCI in every record, and medical and card data goes only to the in-network model. Names, e-mails and phones become tokens before an outside model sees them and are restored in the answer.
 
-**Masking before anything leaves.** Names, e-mails and phone numbers are replaced with tokens before Claude or ChatGPT see the record, then put back in the answer. Salesforce stays the system of record and the best model still does the job.
+A provider that is down is skipped, and a compare mode runs one record across every connected model. The same deal-risk assessment cost $0.007 on Claude Opus, $0.0001 on Claude Haiku and nothing per call on the private model. Swapping a provider is a setting, not a rebuild.
 
-![Model comparison: the same Salesforce opportunity assessed by Claude Opus, Claude Haiku and a private model, with latency and cost per answer](/images/portfolio/sf-ops-benchmark.jpg)
+<Video src="/videos/sf-ops-ai-router.mp4" poster="/videos/sf-ops-ai-router.webp" ratio="4 / 3" title="AI router module" caption="The AI router module." />
 
-**Cost decided on data, not a vendor pitch.** A compare view runs the same record across every connected model, so the routing choice rests on real cost and quality. Adding or swapping a provider is a setting, not a rebuild.
+![Patient data is routed to a private LLM and never leaves the network](/images/portfolio/sf-ops-router-private-llm.jpg)
 
-![Apex review: findings on a payment class, then the corrected Queueable code shown as a diff](/images/portfolio/sf-ops-code-review.jpg)
+![PII is tokenised before Claude sees it, then restored in the answer](/images/portfolio/sf-ops-router-masked-prompt.jpg)
 
-**Apex and Flow review that fixes the code.** Fixed rules catch queries inside loops, missing sharing and field security, hard-coded IDs and keys. Claude then confirms each finding, adds the ones rules cannot see, and returns corrected code with a bulk test class.
+![The same Salesforce record across Claude Opus, Claude Haiku and a private model, with the cost of each](/images/portfolio/sf-ops-router-benchmark.jpg)
 
-![Refresh and migrate: record reconciliation between source and target, and Claude's architect review with a runbook](/images/portfolio/sf-ops-refresh-review.jpg)
+**Code review.** AI-written Salesforce code often looks fine and then fails at scale. Deterministic rules check every Apex class and Flow first for SOQL, DML and callouts in loops, sharing, FLS, injection, hard-coded IDs and secrets. Claude then confirms each finding, adds the ones rules cannot see and returns corrected code plus a bulk test class. On one sample payment class the rules found 8 issues and Claude found 4 more, one of them a callout-after-DML error that stops the job after the first record.
 
-**Sandbox refreshes and migrations, planned.** After a refresh someone has to mask personal data, point integrations at test endpoints, stop scheduled jobs and reload test data, usually from memory. The planner builds that checklist from the org's own metadata, orders the data seeding so lookups resolve, maps fields for an org-to-org move, reconciles record counts, and has Claude review the plan and write the runbook.
+<Video src="/videos/sf-ops-code-review.mp4" poster="/videos/sf-ops-code-review.webp" ratio="4 / 3" title="Code review module" caption="The code review module." />
 
-**People stay in control.** The revenue agent scores and tiers each lead, picks a next best action and drafts a short, specific e-mail. Any draft that cites something not in the CRM goes back for rewrite, and nothing is sent or updated until a person approves it. Every AI decision is logged.
+![Apex review: the findings, then the corrected Queueable code and a bulk test class](/images/portfolio/sf-ops-code-review-corrected-diff.jpg)
+
+**Revenue agent.** A Claude tool-use agent scores each dormant lead, picks a next best action and drafts a short e-mail. Every fact in a draft is checked against the record, and a draft that cites anything not in the CRM is rewritten. A duplicate scan proposes merges, but nothing is sent or updated until a person approves it.
+
+<Video src="/videos/sf-ops-revenue-agent.mp4" poster="/videos/sf-ops-revenue-agent.webp" ratio="4 / 3" title="Revenue agent module" caption="The revenue agent module." />
+
+**Refresh and migrate.** After a sandbox refresh someone has to mask personal data, repoint integrations, stop scheduled jobs and reload test data, usually from memory. The planner builds that checklist from the org's own metadata, orders the data seeding so that lookups resolve, maps fields for an org-to-org move and reconciles record counts. Claude then reviews the plan as an architect and writes the runbook.
+
+<Video src="/videos/sf-ops-refresh.mp4" poster="/videos/sf-ops-refresh.webp" ratio="4 / 3" title="Refresh and migrate module" caption="The refresh and migrate module." />
+
+![Sandbox refresh plan with Claude's architect review and runbook](/images/portfolio/sf-ops-refresh-architect-review.jpg)
+
+**Approvals and audit.** Agents cannot write to Salesforce or send anything, so each proposed action waits in an approvals queue where it can be edited. Every run, model call and decision is logged with tokens and cost. In demo mode sends and merges are simulated, while in live mode approved updates PATCH the record over the REST API.
+
+![Audit log of runs, model calls, routing decisions and approvals](/images/portfolio/sf-ops-audit-log.jpg)
+
+## Architecture
+
+Next.js 15 with Tailwind sits in front of a FastAPI backend with five parts:
+
+- Agents handle refresh, revenue and code review.
+- A router holds the providers, the trust layer and the policy engine.
+- A rules engine runs the Apex checks, dedupe and scoring.
+- Connectors reach the seeded demo org or a live org over the REST and Tooling APIs.
+- A core holds the Anthropic SDK client and a SQLite store for runs, audit and approvals.
+
+Claude Opus 5.5 returns structured outputs from Pydantic schemas, in a tool loop with strict tools and cached system prompts. The app runs with no keys on the demo org, and it takes an Anthropic key for the agents, Salesforce credentials for a live org and any OpenAI-compatible endpoint for the private model.
